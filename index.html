@@ -10,7 +10,7 @@
 :root{
   --bg:#F5F5F7; --ink:#111827; --ink2:#374151; --muted:#6B7280; --line:#E5E7EB; --line2:#EEF0F3;
   --pri:#3B82F6; --pri-d:#2563EB; --pri-l:#EAF2FF; --nav:#0B1437;
-  --open:#3B82F6; --lost:#EF4444; --fv-open:#C7D7F0; --fv-lost:#FCA5A5;
+  --open:#3B82F6; --lost:#FF1A1A; --fv-open:#C7D7F0; --fv-lost:#FCA5A5;
   --t-origa:#3B82F6; --t-manual:#8B5CF6; --t-nd:#F59E0B;
   --amber-bg:#FEF3C7; --amber:#92400E; --amber-bd:#FCD34D;
 }
@@ -48,9 +48,9 @@ main{padding:14px 26px 40px;display:flex;flex-direction:column;gap:14px}
 .grow{flex:1}
 .i{display:inline-flex;width:14px;height:14px;border:1.3px solid currentColor;border-radius:50%;font-size:9px;font-style:normal;font-weight:700;align-items:center;justify-content:center;cursor:help;color:#374151;font-family:Georgia,serif}
 .blue{color:var(--pri)}
-.sec{padding:16px 24px 18px}
+.sec{padding:22px 24px 22px}
 .sec-h{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
-.sec-h h2{margin:0;font-size:16px;font-weight:600}
+.sec-h h2{margin:0;font-size:17px;font-weight:600;color:#111827}
 .desc{font-size:11.5px;color:#374151;margin-top:4px;line-height:1.55}
 .sec-ctl{display:flex;align-items:center;gap:10px;flex-shrink:0}
 .chip{background:#E8F1FF;color:#1D4ED8;border-radius:4px;padding:5px 8px;font-size:11.5px;font-weight:500;white-space:nowrap}
@@ -60,25 +60,25 @@ main{padding:14px 26px 40px;display:flex;flex-direction:column;gap:14px}
 .chev{transition:transform .15s}
 .collapsed .chev{transform:rotate(180deg)}
 .collapsed .sec-b{display:none}
-.grp-h{border:1px solid var(--line);border-radius:6px;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;margin-top:12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.grp-h{border:1px solid var(--line);border-radius:6px;padding:9px 16px;display:flex;justify-content:space-between;align-items:center;margin-top:12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .grp-h b{font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:6px}
 .grp-h span{font-size:11.5px;color:#4B5563}
 .grp-mix{display:flex;gap:14px;font-size:11px;color:#4B5563;margin-top:4px;justify-content:flex-end}
-.chart-box{border:1px solid var(--line);border-radius:6px;margin-top:8px;padding:14px 18px 8px}
-.fun{display:grid;grid-template-columns:150px 1fr;column-gap:0}
-.fun .lab{display:flex;align-items:center;justify-content:flex-end;gap:5px;padding-right:8px;color:var(--pri);font-size:11.5px;text-align:right;min-height:50px}
-.fun .plot{position:relative;border-left:1px solid #9CA3AF;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:6px 0}
-.bar-row{display:flex;align-items:center;gap:6px;height:20px}
-.bar{height:20px;border-radius:0 6px 6px 0;display:flex;overflow:hidden;min-width:0}
+.chart-box{border:1px solid var(--line);border-radius:6px;margin-top:8px;padding:22px 24px 10px}
+.fun{display:grid;grid-template-columns:120px 1fr;column-gap:0}
+.fun .lab{display:flex;align-items:center;justify-content:flex-end;gap:5px;padding-right:10px;color:var(--pri);font-size:12px;text-align:right;min-height:76px;line-height:1.35}.fun .lab .i{color:var(--pri);flex-shrink:0}
+.fun .plot{position:relative;border-left:1px solid #9CA3AF;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:8px 0}
+.bar-row{display:flex;align-items:center;gap:6px;height:22px}
+.bar{height:22px;border-radius:0 7px 7px 0;display:flex;overflow:hidden;min-width:0}
 .bar i{display:block;height:100%}
 .bar-row .v{font-size:10.5px;color:#4B5563;white-space:nowrap}
-.bar-row .v.red{color:#DC2626}
+.bar-row .v.red{color:#FF1A1A}
 .gridlines{position:absolute;inset:0;pointer-events:none}
 .gridlines i{position:absolute;top:0;bottom:0;border-left:1px dashed #D1D5DB}
-.axis{display:grid;grid-template-columns:150px 1fr}
+.axis{display:grid;grid-template-columns:120px 1fr}
 .axis .ticks{position:relative;height:18px;border-top:1px solid #9CA3AF}
 .axis .ticks span{position:absolute;top:3px;transform:translateX(-50%);font-size:10.5px;color:#6B7280}
-.legend{display:flex;justify-content:center;gap:16px;font-size:11px;margin:6px 0 2px;flex-wrap:wrap}
+.legend{display:flex;justify-content:center;gap:14px;font-size:11.5px;margin:8px 0 4px;flex-wrap:wrap}
 .legend span{display:inline-flex;align-items:center;gap:5px}
 .legend i{width:11px;height:11px;display:inline-block;border-radius:2px}
 .foot{font-size:11px;color:#4B5563;margin-top:8px;line-height:1.6}
@@ -102,6 +102,7 @@ table.conv{width:100%;border-collapse:separate;border-spacing:0;border:1px solid
 .conv th:first-child,.conv td:first-child{border-left:0;text-align:left;padding-left:12px;width:150px}
 .conv td b{font-weight:500;display:block}.conv td small{color:#475569;font-size:10px}
 .conv tr.spacer td{height:8px;padding:0;background:#fff}
+.inner{border:1px solid var(--line);border-radius:8px;padding:22px 24px;margin-top:20px}.inner h3{margin:0;font-size:15px;font-weight:600}
 .pickers{display:flex;align-items:center;gap:8px}
 .pickers select{height:30px;border:1px solid #D9D9D9;border-radius:6px;padding:0 8px;font-size:12px;min-width:170px}
 .ljhead{display:flex;align-items:center;gap:14px}
@@ -126,7 +127,7 @@ table.lj{border-collapse:separate;border-spacing:0;font-size:11.5px;min-width:10
 .rep .a{width:28px;height:28px;border-radius:14px;background:#D1D5DB;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:11px;flex-shrink:0}
 .rep b{font-weight:500;display:block;max-width:170px;white-space:normal;line-height:1.2}.rep small{color:#6B7280;font-size:10px}
 .typetag{display:inline-flex;align-items:center;gap:5px;font-size:11px}
-.typetag i{width:8px;height:8px;border-radius:4px;display:inline-block}
+.typetag i{display:none}
 .price b{color:#1E3A8A;font-weight:600;display:block}.price small{color:#6B7280}
 .pager{display:flex;justify-content:flex-end;align-items:center;gap:16px;padding:10px 14px;font-size:12px;color:#374151;border:1px solid var(--line);border-top:0;border-radius:0 0 6px 6px}
 .pager button{border:0;background:none;cursor:pointer;font-size:14px;color:#374151;padding:2px 6px}
@@ -137,15 +138,17 @@ table.lj{border-collapse:separate;border-spacing:0;font-size:11.5px;min-width:10
 .note b{font-weight:600}
 .lt{display:flex;flex-direction:column;gap:6px}
 .lt .l{font-size:10.5px;font-weight:600;display:flex;gap:6px;align-items:center}
-.ltseg{display:flex;background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px;gap:2px}
-.ltseg button{border:0;background:transparent;border-radius:6px;padding:7px 14px;font-size:12.5px;cursor:pointer;color:#374151;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.ltseg{display:flex}
+.ltseg button{border:1px solid #D9D9D9;margin-left:-1px;background:#fff;border-radius:0;height:32px;padding:0 16px;font-size:12.5px;cursor:pointer;color:#374151;white-space:nowrap;position:relative}
+.ltseg button:first-child{border-radius:6px 0 0 6px;margin-left:0}.ltseg button:last-child{border-radius:0 6px 6px 0}
+.ltseg button:hover{color:var(--pri)}
 .ltseg button i{width:9px;height:9px;border-radius:5px;display:inline-block}
-.ltseg button.on{background:var(--pri);color:#fff}
+.ltseg button.on{border-color:var(--pri);color:var(--pri);z-index:1;background:#fff}
 .ltseg button.on i{box-shadow:0 0 0 1.5px #fff}
 .tip{position:fixed;z-index:99;background:#fff;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.15);padding:10px 12px;font-size:11.5px;max-width:320px;pointer-events:none;display:none;line-height:1.5;white-space:pre-line}
 .tip b{display:block;font-weight:600;margin-bottom:3px}
 .notes-card{padding:12px 20px}
-.notes-card summary{cursor:pointer;font-weight:600;font-size:12.5px;color:#92400E}
+.notes-card summary{cursor:pointer;font-weight:500;font-size:12px;color:#92400E}
 .notes-card ol{margin:8px 0 2px;padding-left:20px;line-height:1.65;font-size:12px;color:#374151}
 svg text{font-family:Poppins,Arial,sans-serif}
 /* report preview */
@@ -174,7 +177,7 @@ table.hl{width:100%;border-collapse:collapse;margin-top:8px}
 .rp-list div{display:grid;grid-template-columns:120px 1fr 70px;padding:14px 22px;border-top:1px solid var(--line);align-items:center}
 .rp-list div:first-child{border-top:0}
 .rp-list b{color:#1D4ED8;font-size:13px}.rp-list strong{font-size:14px;display:block}.rp-list small{color:#4B5563;font-size:11px}
-.rp-page .fun .lab{min-height:40px;font-size:10.5px}.rp-page .grp-h{margin-top:8px}
+.rp-page .fun .lab{min-height:40px;font-size:10.5px}.rp-page .fun{grid-template-columns:120px 1fr}.rp-page .grp-h{margin-top:8px}
 .rp-page .bar,.rp-page .bar-row{height:13px}
 .rp-page .conv th,.rp-page .conv td{padding:4px 3px;font-size:9.5px}
 @media print{
@@ -470,7 +473,7 @@ function funnelGroup(rows, from, to, view, title, gTip, compact){
   var hasFV = from <= FV && to >= FV;
   var h = '<div class="grp-h"><b>' + title + ' ' + info(title, gTip) + '</b><span>' + fmt(g.o + g.l) + ' Total Leads: ' + fmt(g.o) + ' Open Leads and ' + fmt(g.l) + ' Lost Leads' + (hasFV ? ' (excluded First Viewed)' : '') + '</span></div>';
   if (view === 'all') {
-    var mix = ['origa', 'manual', 'nd'].filter(function (k) { return g.t[k]; }).map(function (k) { return '<span class="typetag"><i style="background:' + TYPES[k].c + '"></i>' + TYPES[k].n + ': ' + fmt(g.t[k]) + '</span>'; }).join('');
+    var mix = ['origa', 'manual', 'nd'].filter(function (k) { return g.t[k]; }).map(function (k) { return TYPES[k].n + ': ' + fmt(g.t[k]); }).join(' · ');
     h += '<div class="grp-mix">' + mix + '</div>';
   }
   h += '<div class="chart-box"><div class="fun">';
@@ -479,10 +482,7 @@ function funnelGroup(rows, from, to, view, title, gTip, compact){
     h += '<div class="lab">' + info(STAGES[s].n, stageDef(s, view)) + '<span>' + STAGES[s].n + '</span></div><div class="plot">';
     h += '<div class="gridlines">' + [1, 2, 3, 4].map(function (k) { return '<i style="left:' + (k * SW / 4) + '%"></i>'; }).join('') + '</div>';
     var oParts, lParts;
-    if (view === 'all') {
-      oParts = ['origa', 'manual', 'nd'].map(function (k) { return { v: r.open[k], c: TYPES[k].c }; });
-      lParts = ['origa', 'manual', 'nd'].map(function (k) { return { v: r.lost[k], cls: 'stripe-' + k }; });
-    } else {
+    {
       oParts = [{ v: r.o, c: isFV ? 'var(--fv-open)' : 'var(--open)' }];
       lParts = [{ v: r.l, c: isFV ? 'var(--fv-lost)' : 'var(--lost)' }];
     }
@@ -493,10 +493,10 @@ function funnelGroup(rows, from, to, view, title, gTip, compact){
     h += '</div>';
   });
   h += '</div><div class="axis"><span></span><div class="ticks">' + [0, 1, 2, 3, 4].map(function (k) { return '<span style="left:' + (k * SW / 4) + '%">' + fmt(Math.round(nm * k / 4)) + '</span>'; }).join('') + '</div></div>';
-  if (view === 'all') {
+  if (false) {
     h += '<div class="legend">' + ['origa', 'manual', 'nd'].map(function (k) { return '<span><i style="background:' + TYPES[k].c + '"></i>' + TYPES[k].s + ' open</span><span><i class="stripe-' + k + '"></i>' + TYPES[k].s + ' lost</span>'; }).join('') + '</div>';
   } else {
-    h += '<div class="legend"><span><i style="background:var(--open)"></i>open count</span><span><i style="background:var(--lost)"></i>lost count</span>' + (hasFV ? '<span><i style="background:var(--fv-open)"></i>First Viewed open count</span><span><i style="background:var(--fv-lost)"></i>First Viewed lost count</span>' : '') + '</div>';
+    h += '<div class="legend"><span style="color:var(--open)"><i style="background:var(--open)"></i>open count</span><span style="color:var(--lost)"><i style="background:var(--lost)"></i>lost count</span>' + (hasFV ? '<span style="color:#7C9CCB"><i style="background:var(--fv-open)"></i>First Viewed open count</span><span style="color:#F08A8A"><i style="background:var(--fv-lost)"></i>First Viewed lost count</span>' : '') + '</div>';
   }
   return h + '</div>';
 }
@@ -521,7 +521,6 @@ function stageCards(leads, view){
     var avg = inStage.length ? inStage.reduce(function (a, L) { return a + (NOW - L.ts[L.furthest]) / DAY; }, 0) / inStage.length : 0;
     h += '<div class="scard"><span class="st">Step ' + (i + 1) + '</span><span class="sn">' + STAGES[i].n + '</span><span class="big">' + fmt(r.o) + '</span><span class="pc">' + pct(r.o, open) + ' of leads</span>';
     if (view === 'all') {
-      h += '<div class="mix">' + ['origa', 'manual', 'nd'].map(function (k) { return r.open[k] ? '<i style="width:' + (r.open[k] / r.o * 100) + '%;background:' + TYPES[k].c + '"></i>' : ''; }).join('') + '</div>';
       h += '<div class="mixl">' + ['origa', 'manual', 'nd'].filter(function (k) { return r.open[k]; }).map(function (k) { return TYPES[k].s + ' ' + r.open[k]; }).join('<br>') + '</div>';
     }
     h += '<span class="avg"' + tipAttr('Avg', 'Average days the open leads have spent in this stage.') + '><span>Avg</span><b style="font-weight:500">' + avg.toFixed(1) + 'd</b></span></div>';
@@ -614,7 +613,7 @@ function leadTable(){
   var rows = ljRows(), from = firstStage(S.view), all = S.view === 'all';
   var pages = Math.max(1, Math.ceil(rows.length / S.size)); if (S.page > pages) S.page = pages;
   var slice = rows.slice((S.page - 1) * S.size, S.page * S.size);
-  var pinW = [170, 230, 120, 250, 80]; if (all) pinW.push(150);
+  var pinW = [170, 230, 120, 250, 80]; if (all) pinW.push(200);
   var left = [], acc = 0; pinW.forEach(function (w) { left.push(acc); acc += w; });
   var pinH = ['LEAD', 'SALES REP · BU', 'Source Category', 'DEAL SOURCE', 'Outcome']; if (all) pinH.push('Lead type ' + newTag());
   var pin = function (i, tag, inner, extra) { return '<' + tag + ' class="pin" style="left:' + left[i] + 'px;min-width:' + pinW[i] + 'px;max-width:' + pinW[i] + 'px;white-space:normal' + (extra || '') + '"' + (tag === 'th' ? ' rowspan="2"' : '') + '>' + inner + '</' + tag + '>'; };
@@ -638,7 +637,7 @@ function leadTable(){
       if (t == null && s < L.furthest && L.type === 'manual' && s < 3) { h += '<td class="stage"><span class="na"' + tipAttr('Skipped', 'Sales staff qualified this lead manually before Origa AI reached this stage.') + '>Skipped</span></td>'; return; }
       if (t == null) { h += '<td class="stage"><span class="pend">Pending</span></td>'; return; }
       var d = ymdT(t);
-      h += '<td class="stage"><span class="ts"><b>' + d[0] + '</b>' + d[1] + '</span>' + (prev != null ? '<br><span class="gap">+' + short(t - prev) + '</span>' : '') + '</td>';
+      h += '<td class="stage"><span class="ts"><b>' + d[0] + '</b>' + d[1] + '</span></td>';
       prev = t;
     });
     var lab = L.furthest >= 10 ? 'SPA signed' : L.furthest >= 9 ? 'booked unit' : L.furthest >= 8 ? 'reserved unit' : 'interested unit';
@@ -673,7 +672,7 @@ function render(){
   /* notes for OP */
   h += '<details class="card notes-card"' + (S.notesOpen ? ' open' : '') + ' id="notes"><summary>Mockup notes for OP · what changes vs the live Lead Journey Report (click to ' + (S.notesOpen ? 'hide' : 'show') + ')</summary><ol>' +
     '<li><b>New “Lead type” selector</b> (top left) with 4 views. It drives every section on the page, so the counts always match: Lead-level journey count = Sales Funnel total (open + lost) = first row of the Conversion table.</li>' +
-    '<li><b>All leads:</b> Sales Funnel (Current) and Lead-level journey only. Each funnel bar is split by lead type (solid = open, striped = lost); hover a bar for the split. Conversion table and Origa chart are hidden because the lead types start at different stages.</li>' +
+    '<li><b>All leads:</b> Sales Funnel (Current) and Lead-level journey only. Bars show all lead types together (blue = open, red = lost); hover a bar to see the split by lead type. Conversion table and Origa chart are hidden because the lead types start at different stages.</li>' +
     '<li><b>Digital (Origa-qualified):</b> same as today, but manually-qualified leads move out to their own view, so the Conversion table only counts leads Origa AI worked on.</li>' +
     '<li><b>Digital (manually qualified)</b> and <b>Non-digital:</b> stages 4-11 only (New to SPA Signed), 8×8 Conversion table, no Origa chart.</li>' +
     '<li><b>Non-digital leads</b> are identified by their deal source (marked “[Non-Digital]” in the deal source name; list to be provided by SP Setia).</li>' +
@@ -682,7 +681,7 @@ function render(){
     '<li>All numbers are sample data. Comparison Type, Business Unit, Sales Rep, Stage cards / Funnel Chart, the stage pickers, outcome filter, search and pagination all work as in live.</li></ol></details>';
   /* top row: lead type + buttons */
   h += '<div class="row-top"><div class="lt"><span class="l">LEAD TYPE ' + info('Lead type', 'Choose which leads every section below counts.\nDigital leads come from digital deal sources and go through Origa AI (stages 1-3).\nNon-digital leads enter at New (stage 4).') + newTag() + '</span><div class="ltseg">' +
-    VIEWS.map(function (v) { return '<button data-view="' + v.k + '" class="' + (v.k === view ? 'on' : '') + '">' + (v.k !== 'all' ? '<i style="background:' + TYPES[v.k].c + '"></i>' : '') + v.n + '</button>'; }).join('') +
+    VIEWS.map(function (v) { return '<button data-view="' + v.k + '" class="' + (v.k === view ? 'on' : '') + '">' + v.n + '</button>'; }).join('') +
     '</div></div><div class="acts"><button class="btn" id="exp"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6.5 1v8M3 6l3.5 3.5L10 6M1 11.5h11"/></svg>Export raw data</button><button class="btn" id="dl"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6.5 1v8M3 6l3.5 3.5L10 6M1 11.5h11"/></svg>Download</button></div></div>';
   /* filters */
   var refTip = 'REFERENCE PERIOD: ' + fmtD(S.cmp === 'custom' ? new Date(S.refStart).getTime() : NOW - (S.cmp === 'l90' ? 90 : 30) * DAY) + ' - ' + fmtD(S.cmp === 'custom' ? new Date(S.refEnd).getTime() : NOW);
@@ -698,13 +697,12 @@ function render(){
   if (view === 'nd') fBody += '<div class="note"><b>KIV · walk-in leads:</b> leads from a walk-in sales gallery deal source should start at <b>Sales Gallery Visit</b> (stage 8), not New. For now every non-digital lead (manual entry, roadshow, walk-in) starts at New. To be confirmed with SP Setia.</div>';
   if (view === 'manual') fBody += '<div class="note">Manually-qualified leads were first assigned to Origa AI (some reached stages 1-3 before a sales staff qualified them). Their stages 1-3 history stays visible in the Lead-level journey, but the funnel and conversion table start at New so they are not double-counted with Digital (Origa-qualified).</div>';
   fBody += S.funnelMode === 'cards' ? stageCards(leads, view) : funnelChart(leads, view);
-  h += section('funnel', fHead, fBody);
-  /* conversion (live: inside the funnel card, Funnel Chart view only) */
+  /* Stage X to Stage Y Rate: nested in the funnel card, Funnel Chart view only (as in live) */
   if (view !== 'all' && S.funnelMode === 'chart') {
-    var cHead = '<div class="sec-h"><div><h2>Stage X to Stage Y Rate (Conversion)</h2><div class="desc">% of leads that moved from one stage to a later one. For example, if the “' + STAGES[firstStage(view)].n + '” figure is 100 and the “' + STAGES[firstStage(view) + 2].n + '” figure is 80, the rate from ' + STAGES[firstStage(view)].n + ' to ' + STAGES[firstStage(view) + 2].n + ' is 80%. Contains only ' + TYPES[view].n + ' leads.</div></div><div class="sec-ctl">' + chip + '%CH%</div></div>';
-    var R = reached(leads);
-    h += section('conv', cHead, convTable(leads, view) + '<div class="foot">Each cell is the share of leads that reached the row stage (X) and went on to reach the column stage (Y).<br>' + fmt(R[firstStage(view)]) + ' total leads</div>');
+    var f0 = firstStage(view), R = reached(leads);
+    fBody += '<div class="inner"><div class="sec-h"><div><h3>Stage X to Stage Y Rate (Conversion)</h3><div class="desc">% of leads that moved from one stage to a later one. For example, if the “' + STAGES[f0].n + '” figure is 100 and the “' + STAGES[f0 + 2].n + '” figure is 80, the rate from ' + STAGES[f0].n + ' to ' + STAGES[f0 + 2].n + ' is 80%. Contains only ' + TYPES[view].n + ' leads.</div></div><div class="sec-ctl">' + chip + '</div></div>' + convTable(leads, view) + '<div class="foot">Each cell is the share of leads that reached the row stage (X) and went on to reach the column stage (Y).<br>' + fmt(R[f0]) + ' total leads</div></div>';
   }
+  h += section('funnel', fHead, fBody);
   /* origa chart */
   if (view === 'origa') {
     var opt = function (cur, def) { return '<option value="">All Stage</option>' + STAGES.map(function (s, i) { return '<option value="' + i + '"' + (String(i) === String(cur) ? ' selected' : '') + '>' + s.n + '</option>'; }).join(''); };
@@ -794,7 +792,7 @@ function openReport(){
   tbl += '</table><div class="foot">“Qualified leads” = leads that reached New: qualified by Origa AI, manually qualified by sales staff, or entered as non-digital leads. “—” = not applicable to that lead type.</div>';
   var fil = '<div class="rp-card rp-fil"><div><small>BUSINESS UNIT</small><span>' + esc(buName) + '</span></div><div><small>SALES REP</small><span>' + esc(A.rep || 'All sales reps') + '</span></div><div><small>PERIOD</small><span>' + periodLabel() + '</span></div><div><small>LEAD TYPES</small><span>All lead types</span></div></div>';
   page(hd() + fil + '<div class="rp-card"><h3>Headline Numbers · All lead types</h3><div class="desc">Digital leads go through Origa AI first (stages 1-3). Non-digital leads enter at New. Rates are calculated within each lead type.</div>' + tbl + '</div>');
-  page(hd() + '<div class="rp-card"><h3>Sales Funnel (Current) · All lead types</h3><div class="desc">' + DESC.all + ' Solid = open, striped = lost.</div>' + funnelChart(all, 'all', true, 1) + '</div>');
+  page(hd() + '<div class="rp-card"><h3>Sales Funnel (Current) · All lead types</h3><div class="desc">' + DESC.all + ' Hover a bar for the split by lead type.</div>' + funnelChart(all, 'all', true, 1) + '</div>');
   page(hd() + '<div class="rp-card"><h3>Sales Funnel (Current) · All lead types <span style="font-weight:400;font-size:12px;color:#6B7280">continued</span></h3>' + funnelChart(all, 'all', true, 2) + '</div>');
   // appendix divider
   page(hd() + '<div class="rp-div"><h1>Appendix</h1><span style="font-size:14px;color:#374151">The same visuals, one lead type at a time. Optional reading.</span><div class="rp-list">' +
