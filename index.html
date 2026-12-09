@@ -117,8 +117,10 @@ table.lj{border-collapse:separate;border-spacing:0;font-size:11.5px;min-width:10
 .lj th.grp{font-weight:500;font-size:11px;background:#EFEFEF}
 .lj td{padding:10px 12px;border-bottom:1px solid #F0F0F0;white-space:nowrap;vertical-align:middle;background:#fff}
 .lj .pin{position:sticky;z-index:2}
+.lj td.pin{font-size:10px;padding:8px 6px;line-height:1.35;overflow-wrap:break-word;word-break:normal}.lj th.pin{font-size:9.5px;padding:8px 6px;white-space:normal;line-height:1.3}
+.lj td.pin .rep{gap:0}.lj td.pin .rep .a{display:none}.lj td.pin .rep b{font-size:10px;max-width:none}.lj td.pin .rep small{font-size:9px}.lj td.pin .typetag{font-size:10px}
 .lj th.pin{z-index:4}
-.lj td.stage{min-width:150px;color:#374151}
+.lj td.stage{min-width:118px;color:#374151;padding:10px 10px}
 .lj .ts{font-size:11px}.lj .ts b{display:block;font-weight:400;font-size:11.5px;color:#111827}
 .pend{display:inline-block;border:1px dashed #9CA3AF;border-radius:4px;padding:2px 7px;color:#6B7280;font-size:10.5px}
 .na{display:inline-block;border-radius:4px;padding:2px 7px;color:#9CA3AF;background:#F3F4F6;font-size:10.5px}
@@ -613,7 +615,9 @@ function leadTable(){
   var rows = ljRows(), from = firstStage(S.view), all = S.view === 'all';
   var pages = Math.max(1, Math.ceil(rows.length / S.size)); if (S.page > pages) S.page = pages;
   var slice = rows.slice((S.page - 1) * S.size, S.page * S.size);
-  var pinW = [170, 230, 120, 250, 80]; if (all) pinW.push(200);
+  var pinTot = Math.round(Math.max(1280, window.innerWidth) * 0.30);          // LEAD → Lead type = 30% of the screen
+  var frac = [.16, .20, .15, .21, .12, .16].slice(0, all ? 6 : 5), fs = frac.reduce(function (a, b) { return a + b; }, 0);
+  var pinW = frac.map(function (f) { return Math.round(f / fs * pinTot); });
   var left = [], acc = 0; pinW.forEach(function (w) { left.push(acc); acc += w; });
   var pinH = ['LEAD', 'SALES REP · BU', 'Source Category', 'DEAL SOURCE', 'Outcome']; if (all) pinH.push('Lead type ' + newTag());
   var pin = function (i, tag, inner, extra) { return '<' + tag + ' class="pin" style="left:' + left[i] + 'px;min-width:' + pinW[i] + 'px;max-width:' + pinW[i] + 'px;white-space:normal' + (extra || '') + '"' + (tag === 'th' ? ' rowspan="2"' : '') + '>' + inner + '</' + tag + '>'; };
@@ -628,7 +632,8 @@ function leadTable(){
     var ini = L.rep.charAt(0) === '(' ? '(' : L.rep.charAt(0);
     h += '<tr>' + pin(0, 'td', '<b style="font-weight:400">' + esc(L.name) + '</b><br><small>' + L.phone + '</small>');
     h += pin(1, 'td', '<div class="rep"><span class="a">' + esc(ini) + '</span><span><b>' + esc(L.rep) + '</b><small>' + esc(L.bu.name) + '</small></span></div>');
-    h += pin(2, 'td', esc(L.cat)) + pin(3, 'td', esc(L.src)) + pin(4, 'td', L.outcome, all ? '' : ';border-right:1px solid #EEE');
+    var nw = ';white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
+    h += pin(2, 'td', esc(L.cat), nw) + pin(3, 'td', esc(L.src)) + pin(4, 'td', L.outcome, nw + (all ? '' : ';border-right:1px solid #EEE'));
     if (all) h += pin(5, 'td', '<span class="typetag"><i style="background:' + TYPES[L.type].c + '"></i>' + TYPES[L.type].n + '</span>', ';border-right:1px solid #EEE');
     var prev = null;
     before.concat(after).forEach(function (s) {
@@ -817,6 +822,7 @@ function openReport(){
 }
 
 render();
+var rT; window.addEventListener('resize', function () { clearTimeout(rT); rT = setTimeout(render, 200); });
 </script>
 </body>
 </html>
